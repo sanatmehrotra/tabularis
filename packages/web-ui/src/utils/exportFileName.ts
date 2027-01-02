@@ -26,6 +26,7 @@ export function sanitizeFileNamePart(name: string): string {
         .trim()
         .replace(/[. ]+$/, '')
         .slice(0, MAX_BASE_NAME_LENGTH)
+        .replace(/[\uD800-\uDBFF]$/, '')
         .replace(/[. ]+$/, '');
     if (/^_*$/.test(safe)) return '';
     if (WINDOWS_RESERVED_NAMES.test(safe)) safe = `${safe}_`;

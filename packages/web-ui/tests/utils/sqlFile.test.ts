@@ -120,6 +120,13 @@ describe('sqlFile', () => {
             expect(getSavedQueryExportFileName('クエリ')).toBe('クエリ.sql');
         });
 
+        it('keeps an emoji only when it fits within the filename limit', () => {
+            const prefix = 'x'.repeat(98);
+            expect(getSavedQueryExportFileName(`${prefix}😀notes`)).toBe(`${prefix}😀.sql`);
+            expect(getSavedQueryExportFileName(`${prefix}x😀notes`)).toBe(`${prefix}x.sql`);
+            expect(getSavedQueryExportFileName(`${prefix}xx😀notes`)).toBe(`${prefix}xx.sql`);
+        });
+
         it('falls back to a default name for empty, blank, or invalid names', () => {
             expect(getSavedQueryExportFileName('')).toBe('query.sql');
             expect(getSavedQueryExportFileName('   ')).toBe('query.sql');
